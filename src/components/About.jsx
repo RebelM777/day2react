@@ -1,17 +1,17 @@
 import { useState } from "react";
 
 function About() {
-  const [randomNumber, setRandomNumber] = useState(null);
+  const [random, setRandom] = useState(0);
 
-  const generateNumber = () => {
-    setRandomNumber(Math.floor(Math.random() * 100)); // random 0–99
+  const generateRandom = () => {
+    setRandom(Math.round(Math.random() * 100)); 
   };
 
   return (
     <div>
-      <h2>About page</h2>
-      <button onClick={generateNumber}>Generate Random Number</button>
-      {randomNumber !== null && <p>Random Number: {randomNumber}</p>}
+      <h2>About Page</h2>
+      <button onClick={generateRandom}>Generate Random Number</button>
+      <p>Random Number: {random}</p>
     </div>
   );
 }
